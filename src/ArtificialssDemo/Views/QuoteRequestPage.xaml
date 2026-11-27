@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ArtificialssDemo.ViewModels"
+             xmlns:m="clr-namespace:ArtificialssDemo.Models"
+             x:Class="ArtificialssDemo.Views.QuoteRequestPage"
+             x:DataType="vm:QuoteRequestViewModel"
+             Title="Request a quote">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="Request a Proposal" Style="{StaticResource H1}" />
+            <Label Text="Ready to turn your idea into reality? Tell us about your project and we'll get back to you with a formal proposal."
+                   Style="{StaticResource Muted}" FontSize="14" />
+
+            <!-- Project brief (the "cart") -->
+            <Label Text="{Binding BriefHeader}" Style="{StaticResource H2}" Margin="0,12,0,0" />
+            <Label Text="Nothing added yet. Open any product, service or course and tap “Add to project brief”."
+                   Style="{StaticResource Muted}" IsVisible="{Binding IsBriefEmpty}" />
+            <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding BriefItems}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="m:Offering">
+                        <Border Style="{StaticResource Card}" Padding="12,8">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                    <Label Text="{Binding KindAndStatus}" Style="{StaticResource Muted}" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Remove" Style="{StaticResource OutlineButton}" Padding="12,6"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:QuoteRequestViewModel}}, Path=RemoveFromBriefCommand, x:DataType=vm:QuoteRequestViewModel}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Text="Browse everything ›" Style="{StaticResource Link}">
+                <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding BrowseCommand}" /></Label.GestureRecognizers>
+            </Label>
+
+            <!-- A · Company -->
+            <Label Text="A · Company Information" Style="{StaticResource H2}" Margin="0,12,0,0" />
+            <Entry Placeholder="Company Name" Text="{Binding CompanyName}" />
+            <Entry Placeholder="Company Website" Keyboard="Url" Text="{Binding CompanyWebsite}" />
+
+            <!-- B · Contact -->
+            <Label Text="B · Contact Person" Style="{StaticResource H2}" Margin="0,12,0,0" />
+            <Entry Placeholder="Contact Name *" Text="{Binding ContactName}" />
+            <Entry Placeholder="Contact Email *" Keyboard="Email" Text="{Binding ContactEmail}" />
+
+            <!-- C · Project -->
+            <Label Text="C · Project Details" Style="{StaticResource H2}" Margin="0,12,0,0" />
+            <Entry Placeholder="Project Name *" Text="{Binding ProjectName}" />
+            <Editor Placeholder="Project Description * (at least 20 characters)" Text="{Binding ProjectDescription}"
+                    AutoSize="TextChanges" MinimumHeightRequest="110" />
+
+            <!-- D · Services -->
+            <Label Text="D · Services Requested" Style="{StaticResource H2}" Margin="0,12,0,0" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Services}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="m:SelectableService">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                            <CheckBox IsChecked="{Binding IsSelected}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnServiceLabelTapped" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- E · Budget -->
+            <Label Text="E · Budget &amp; Timeline" Style="{StaticResource H2}" Margin="0,12,0,0" />
+            <Picker Title="Select a budget range" ItemsSource="{Binding BudgetOptions}" SelectedIndex="{Binding BudgetIndex}" />
+            <Entry Placeholder="Expected Timeline" Text="{Binding Timeline}" />
+
+            <Label Text="{Binding Errors}" Style="{StaticResource Error}" IsVisible="{Binding HasErrors}" Margin="0,8,0,0" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="Submit Proposal Request" Command="{Binding SubmitCommand}" IsEnabled="{Binding IsNotBusy}" Margin="0,8,0,24" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

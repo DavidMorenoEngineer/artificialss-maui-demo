@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ArtificialssDemo.ViewModels"
+             xmlns:m="clr-namespace:ArtificialssDemo.Models"
+             x:Class="ArtificialssDemo.Views.SearchPage"
+             x:DataType="vm:SearchViewModel"
+             Title="Search">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <SearchBar x:Name="Bar" Text="{Binding Query}" Placeholder="Search everything" SearchCommand="{Binding SearchCommand}" />
+
+        <ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+            <HorizontalStackLayout Spacing="8" Padding="12,10" BindableLayout.ItemsSource="{Binding Suggestions}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Border Style="{StaticResource OutlineChip}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer CommandParameter="{Binding .}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=UseSuggestionCommand, x:DataType=vm:SearchViewModel}" />
+                            </Border.GestureRecognizers>
+                            <Label Text="{Binding .}" FontSize="13" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <Label Grid.Row="2" Text="{Binding Summary}" Style="{StaticResource Muted}" Margin="16,4,16,8" />
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Results}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:Offering">
+                    <Border Style="{StaticResource Card}" Margin="16,5">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding .}"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, Path=OpenOfferingCommand, x:DataType=vm:SearchViewModel}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="2">
+                            <Label Text="{Binding KindAndStatus}" Style="{StaticResource Eyebrow}" FontSize="11" />
+                            <Label Grid.Row="1" Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Grid.Row="2" Text="{Binding TagsText}" Style="{StaticResource Muted}" MaxLines="1" LineBreakMode="TailTruncation" />
+                            <Label Grid.Column="1" Grid.RowSpan="3" Text="{Binding Price}" IsVisible="{Binding HasPrice}"
+                                   FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!--
+        Brand tokens from the artificialss.ai design system (globals.css, HSL converted to hex).
+        Each token has a light value (no suffix) and a dark-theme value ("Dark" suffix);
+        styles and pages pick between them with AppThemeBinding.
+    -->
+
+    <!-- Light (:root) -->
+    <Color x:Key="Background">#F6EFEA</Color>        <!-- 26 40% 94%  warm cream -->
+    <Color x:Key="Foreground">#42352E</Color>        <!-- 21 18% 22%  logo brown -->
+    <Color x:Key="Card">#FFFFFF</Color>
+    <Color x:Key="Primary">#357E63</Color>           <!-- 158 41% 35% green -->
+    <Color x:Key="PrimaryForeground">#FAFAFA</Color>
+    <Color x:Key="Secondary">#82357C</Color>         <!-- 305 42% 36% plum -->
+    <Color x:Key="Muted">#E9DFD8</Color>
+    <Color x:Key="MutedForeground">#958075</Color>
+    <Color x:Key="Accent">#F85E12</Color>            <!-- 20 94% 52% orange -->
+    <Color x:Key="Border">#DBD0C7</Color>
+
+    <!-- Dark (.dark) -->
+    <Color x:Key="BackgroundDark">#1D1916</Color>
+    <Color x:Key="ForegroundDark">#F8FAFC</Color>
+    <Color x:Key="CardDark">#2B2621</Color>
+    <Color x:Key="PrimaryDark">#44A27F</Color>
+    <Color x:Key="SecondaryDark">#5F3A5C</Color>
+    <Color x:Key="MutedDark">#3F273D</Color>
+    <Color x:Key="MutedForegroundDark">#A1A1AA</Color>
+    <Color x:Key="AccentDark">#F97939</Color>
+    <Color x:Key="BorderDark">#3A322C</Color>
+
+    <!-- Logo -->
+    <Color x:Key="LogoBrown">#574A40</Color>
+    <Color x:Key="LogoMint">#58BC98</Color>
+</ResourceDictionary>

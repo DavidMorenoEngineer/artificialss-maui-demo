@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ArtificialssDemo.ViewModels"
+             xmlns:m="clr-namespace:ArtificialssDemo.Models"
+             x:Class="ArtificialssDemo.Views.CategoryPage"
+             x:DataType="vm:CategoryViewModel"
+             Title="{Binding Title}">
+
+    <CollectionView ItemsSource="{Binding Offerings}" SelectionMode="None">
+        <CollectionView.Header>
+            <Grid Padding="16,20" ColumnDefinitions="Auto,*" ColumnSpacing="14" Style="{StaticResource Surface}">
+                <Border Style="{StaticResource Glyph}" WidthRequest="64" HeightRequest="64" BackgroundColor="{Binding Category.Accent}">
+                    <Label Text="{Binding Category.Glyph}" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <Label Text="{Binding Category.Title}" Style="{StaticResource H1}" FontSize="22" />
+                    <Label Text="{Binding Category.Description}" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Grid>
+        </CollectionView.Header>
+        <CollectionView.EmptyView>
+            <ActivityIndicator IsRunning="True" Margin="0,40" />
+        </CollectionView.EmptyView>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="m:Offering">
+                <Border Style="{StaticResource Card}" Margin="16,6">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer CommandParameter="{Binding .}"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CategoryViewModel}}, Path=OpenOfferingCommand, x:DataType=vm:CategoryViewModel}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="2">
+                        <Label Text="{Binding KindAndStatus}" Style="{StaticResource Eyebrow}" FontSize="11" />
+                        <Label Grid.Row="1" Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                        <Label Grid.Row="2" Text="{Binding Summary}" Style="{StaticResource Muted}" MaxLines="3" LineBreakMode="TailTruncation" />
+                        <Label Grid.Row="3" Text="{Binding TagsText}" Style="{StaticResource Muted}" FontSize="12" Margin="0,4,0,0"
+                               MaxLines="1" LineBreakMode="TailTruncation" />
+                        <Label Grid.Column="1" Grid.RowSpan="4" Text="{Binding Price}" IsVisible="{Binding HasPrice}"
+                               FontAttributes="Bold" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

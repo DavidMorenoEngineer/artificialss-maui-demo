@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ArtificialssDemo.ViewModels"
+             xmlns:m="clr-namespace:ArtificialssDemo.Models"
+             x:Class="ArtificialssDemo.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             Title="Artificialss">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Search" Command="{Binding SearchCommand}" />
+        <ToolbarItem Text="Contact" Command="{Binding ContactCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="0,0,0,24">
+
+            <!-- Utility bar (What We Do · Request a Proposal · Contact) -->
+            <Grid ColumnDefinitions="*,*,*" Style="{StaticResource Surface}" Padding="8,10">
+                <Label Text="Portfolio" Style="{StaticResource Link}" HorizontalOptions="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding OpenPortfolioCommand}" /></Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Request a quote" Style="{StaticResource Link}" HorizontalOptions="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding QuoteCommand}" /></Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="2" Text="Contact" Style="{StaticResource Link}" HorizontalOptions="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding ContactCommand}" /></Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <!-- Fake search bar: opens the search screen -->
+            <Border Style="{StaticResource Card}" Margin="16,12" Padding="14,12">
+                <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SearchCommand}" /></Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Search products, services, courses" Style="{StaticResource Muted}" FontSize="15" />
+                    <Label Grid.Column="1" Text="🔍" />
+                </Grid>
+            </Border>
+
+            <!-- Hero -->
+            <Border Margin="16,0" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" Offset="0" />
+                        <GradientStop Color="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource SecondaryDark}}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Padding="20,24" Spacing="8">
+                    <Label Text="SOFTWARE &amp; AI ETHICAL LABS" TextColor="#CCFFFFFF" FontSize="12" FontAttributes="Bold" CharacterSpacing="1" />
+                    <Label Text="Artificialss" TextColor="White" FontSize="32" FontAttributes="Bold" />
+                    <Label Text="Artificialss is an applied AI research and product laboratory. Every initiative we ship is evaluated against three criteria: technical merit, measurable social benefit, and a transparent ecological footprint."
+                           TextColor="#E6FFFFFF" FontSize="14" />
+                    <HorizontalStackLayout Spacing="10" Margin="0,8,0,0">
+                        <Button Text="Explore portfolio" Style="{StaticResource AccentButton}" Command="{Binding OpenPortfolioCommand}" />
+                        <Button Text="Request a quote" BackgroundColor="Transparent" BorderColor="White" BorderWidth="1.5"
+                                TextColor="White" Command="{Binding QuoteCommand}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Margin="0,16" />
+
+            <!-- Ethical AI Labs -->
+            <Label Text="Ethical AI Labs" Style="{StaticResource Eyebrow}" Margin="16,24,16,0" />
+            <Label Text="Applied AI for measurable social and ecological impact." Style="{StaticResource H2}" Margin="16,4,16,4" />
+            <Label Text="We deploy frontier agentic AI in production every day. We also recognize the technology's capacity for harm — so we treat AI as a system with consequences, and we publish the constraints we hold ourselves to."
+                   Style="{StaticResource Muted}" Margin="16,0,16,10" />
+            <VerticalStackLayout Spacing="10" Padding="16,0" BindableLayout.ItemsSource="{Binding LabPillars}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="m:Pillar">
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                                <Border Style="{StaticResource Glyph}" BackgroundColor="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource MutedDark}}">
+                                    <Label Text="{Binding Glyph}" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding Description}" Style="{StaticResource Muted}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Featured portfolio -->
+            <Grid ColumnDefinitions="*,Auto" Padding="0,0,16,0">
+                <VerticalStackLayout>
+                    <Label Text="Portfolio" Style="{StaticResource Eyebrow}" Margin="16,24,16,0" />
+                    <Label Text="Live products built by the laboratory." Style="{StaticResource H2}" Margin="16,4,16,10" />
+                </VerticalStackLayout>
+                <Label Grid.Column="1" Text="View all ›" Style="{StaticResource Link}" VerticalOptions="End" Margin="0,0,0,12">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding OpenPortfolioCommand}" /></Label.GestureRecognizers>
+                </Label>
+            </Grid>
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="12" Padding="16,0" BindableLayout.ItemsSource="{Binding FeaturedPortfolio}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:Offering">
+                            <Border Style="{StaticResource Card}" WidthRequest="230">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=OpenOfferingCommand, x:DataType=vm:HomeViewModel}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="6">
+                                    <Border Style="{StaticResource StatusBadge}" IsVisible="{Binding HasStatus}">
+                                        <Label Text="{Binding Status}" TextColor="White" FontSize="11" FontAttributes="Bold" />
+                                    </Border>
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="17" />
+                                    <Label Text="{Binding Summary}" Style="{StaticResource Muted}" MaxLines="4" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding TagsText}" Style="{StaticResource Link}" FontSize="12" MaxLines="1" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <!-- Explore the areas -->
+            <Label Text="What we do" Style="{StaticResource H2}" />
+            <VerticalStackLayout Spacing="10" Padding="16,0" BindableLayout.ItemsSource="{Binding Explore}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="m:PromoTile">
+                        <Border Style="{StaticResource Card}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer CommandParameter="{Binding .}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=OpenTileCommand, x:DataType=vm:HomeViewModel}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                                <Border Style="{StaticResource Glyph}" BackgroundColor="{Binding Accent}">
+                                    <Label Text="{Binding Glyph}" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding Description}" Style="{StaticResource Muted}" />
+                                    <Label Text="{Binding CallToAction, StringFormat='{0} ›'}" Style="{StaticResource Link}" Margin="0,4,0,0" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Who We Are -->
+            <Label Text="Who We Are" Style="{StaticResource Eyebrow}" Margin="16,24,16,0" />
+            <Label Text="We build for the people and places frontier technology usually skips." Style="{StaticResource H2}" Margin="16,4,16,4" />
+            <Label Text="Artificialss is an ethical AI lab created to put edge AI, secure hardware, and accessible education into the hands of regions and communities this kind of infrastructure rarely reaches. Headquartered in Turrialba: we start with the people and small businesses around us, and our work extends across all of Costa Rica."
+                   Style="{StaticResource Muted}" Margin="16,0,16,10" />
+            <VerticalStackLayout Spacing="10" Padding="16,0" BindableLayout.ItemsSource="{Binding WhoWeAre}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="m:Pillar">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label FontAttributes="Bold" FontSize="16">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Glyph}" />
+                                            <Span Text="  " />
+                                            <Span Text="{Binding Title}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding Description}" Style="{StaticResource Muted}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Footer -->
+            <VerticalStackLayout Margin="0,24,0,0" Padding="16,20" Spacing="6"
+                                 BackgroundColor="{AppThemeBinding Light={StaticResource Foreground}, Dark={StaticResource CardDark}}">
+                <Label Text="Ready to Build?" TextColor="White" FontAttributes="Bold" FontSize="18" />
+                <Label Text="Explore our full development capabilities, transparent engagement models, or get in touch to start your project."
+                       TextColor="#B3FFFFFF" FontSize="13" />
+                <Button Text="Request a quote" Style="{StaticResource AccentButton}" HorizontalOptions="Start" Margin="0,8"
+                        Command="{Binding QuoteCommand}" />
+                <Label Text="Solutions · Legal · Academy · Contact" TextColor="#B3FFFFFF" FontSize="13" />
+                <Label Text="info@artificialss.ai · Turrialba, Costa Rica" TextColor="White" Margin="0,6,0,0" />
+                <Label Text="© 2026 Artificialss.ai. All rights reserved. Demo app with content from artificialss.ai."
+                       TextColor="#80FFFFFF" FontSize="11" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ArtificialssDemo.ViewModels"
+             x:Class="ArtificialssDemo.Views.ContactPage"
+             x:DataType="vm:ContactViewModel"
+             Title="Contact">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,24" Spacing="12">
+
+            <Label Text="Get in touch" Style="{StaticResource H1}" />
+            <Label Text="Explore our full development capabilities, transparent engagement models, or get in touch to start your project."
+                   Style="{StaticResource Muted}" FontSize="14" />
+
+            <!-- Contact details from artificialss.ai -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                    <Label Text="✉️" />
+                    <Label Grid.Column="1" Text="{Binding EmailAddress}" Style="{StaticResource Link}">
+                        <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding EmailCommand}" /></Label.GestureRecognizers>
+                    </Label>
+                    <Label Grid.Row="1" Text="📍" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding Headquarters, StringFormat='Headquartered in {0}'}" />
+                    <Label Grid.Row="2" Text="🗣️" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding Languages, StringFormat='Available in {0}'}" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Button Text="Website" Style="{StaticResource OutlineButton}" Command="{Binding WebsiteCommand}" />
+                <Button Grid.Column="1" Text="LinkedIn" Style="{StaticResource OutlineButton}" Command="{Binding LinkedInCommand}" />
+                <Button Grid.Row="1" Text="X · @ArtificialssAI" Style="{StaticResource OutlineButton}" Command="{Binding XCommand}" />
+                <Button Grid.Row="1" Grid.Column="1" Text="GitHub" Style="{StaticResource OutlineButton}" Command="{Binding GitHubCommand}" />
+            </Grid>
+
+            <Label Text="Start a project" Style="{StaticResource H2}" Margin="0,12,0,0" />
+            <Label Text="{Binding BriefSummary}" Style="{StaticResource Muted}" />
+            <Button Text="Request a proposal" Command="{Binding QuoteCommand}" />
+            <Button Text="Book a legal advisory call" Style="{StaticResource OutlineButton}" Command="{Binding LegalCallCommand}" />
+
+            <!-- Profile (mock, in-memory) -->
+            <Label Text="Your profile" Style="{StaticResource H2}" Margin="0,12,0,0" />
+            <VerticalStackLayout Spacing="10" IsVisible="{Binding IsSignedOut}">
+                <Entry Placeholder="Name" Text="{Binding ProfileName}" />
+                <Entry Placeholder="Email" Keyboard="Email" Text="{Binding ProfileEmail}" />
+                <Button Text="Save profile" Style="{StaticResource OutlineButton}" Command="{Binding SaveProfileCommand}" IsEnabled="{Binding IsNotBusy}" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding IsSignedIn}">
+                <Label Text="{Binding Greeting}" FontAttributes="Bold" FontSize="18" />
+                <Label Text="{Binding ProfileEmail}" Style="{StaticResource Muted}" />
+                <Button Text="Sign out" Style="{StaticResource OutlineButton}" Command="{Binding SignOutCommand}" />
+            </VerticalStackLayout>
+
+            <Label Text="© 2026 Artificialss.ai. All rights reserved." Style="{StaticResource Muted}" FontSize="11"
+                   HorizontalOptions="Center" Margin="0,24,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

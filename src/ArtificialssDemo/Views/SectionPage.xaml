@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ArtificialssDemo.ViewModels"
+             xmlns:m="clr-namespace:ArtificialssDemo.Models"
+             x:Class="ArtificialssDemo.Views.SectionPage"
+             x:DataType="vm:SectionViewModel"
+             Title="{Binding Title}">
+
+    <CollectionView ItemsSource="{Binding Categories}" SelectionMode="None">
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="16,20,16,8" Spacing="4">
+                <Label Text="{Binding Title}" Style="{StaticResource H1}" />
+                <Label Text="{Binding Subtitle}" Style="{StaticResource Muted}" FontSize="14" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Margin="0,12" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="m:Category">
+                <Border Style="{StaticResource Card}" Margin="16,5">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer CommandParameter="{Binding .}"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SectionViewModel}}, Path=OpenCategoryCommand, x:DataType=vm:SectionViewModel}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource Glyph}" BackgroundColor="{Binding Accent}">
+                            <Label Text="{Binding Glyph}" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding Description}" Style="{StaticResource Muted}" MaxLines="2" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="›" FontSize="26" Style="{StaticResource Muted}" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+        <CollectionView.Footer>
+            <VerticalStackLayout Padding="16,12,16,28" Spacing="14">
+                <Label Text="{Binding SeeAllText, StringFormat='{0} ›'}" Style="{StaticResource Link}">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding SeeAllCommand}" /></Label.GestureRecognizers>
+                </Label>
+                <Button Text="Request a quote" Command="{Binding QuoteCommand}" />
+            </VerticalStackLayout>
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentPage>

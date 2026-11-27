@@ -1,0 +1,20 @@
+using ArtificialssDemo.ViewModels;
+
+namespace ArtificialssDemo.Views;
+
+public partial class HomePage : ContentPage
+{
+    readonly HomeViewModel _vm;
+
+    public HomePage(HomeViewModel vm)
+    {
+        InitializeComponent();
+        BindingContext = _vm = vm;
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        _vm.LoadCommand.Execute(null);
+    }
+}
